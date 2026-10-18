@@ -121,13 +121,13 @@ eclipse-nba-breakout-predictor/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/semidull/eclipse-nba-breakout-predictor.git
+git clone https://github.com/semidull/eclipse_sports_analytics_group_D.git
 ```
 
 ### 2. Navigate to the Project
 
 ```bash
-cd eclipse-nba-breakout-predictor
+cd eclipse_sports_analytics_group_D
 ```
 
 ### 3. Install Dependencies
