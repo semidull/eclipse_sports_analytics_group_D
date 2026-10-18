@@ -121,10 +121,8 @@ eclipse-nba-breakout-predictor/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/eclipse-nba-breakout-predictor.git
+git clone https://github.com/semidull/eclipse-nba-breakout-predictor.git
 ```
-
-Replace `YOUR-USERNAME` with the repository owner's GitHub username.
 
 ### 2. Navigate to the Project
 
