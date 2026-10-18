@@ -1,0 +1,18 @@
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+jupyter
+streamlit
+plotly
+
+Library	Purpose
+pandas - Load, clean, and manipulate NBA datasets
+numpy	- Perform numerical calculations
+matplotlib	- Create basic graphs and visualizations
+seaborn	Create -  statistical visualizations
+scikit-learn - Train Logistic Regression, Random Forest, and other ML models
+jupyter	- Experiment with Python code in notebooks
+streamlit	- Build the interactive breakout prediction website
+plotly	- Create interactive charts for the dashboard
