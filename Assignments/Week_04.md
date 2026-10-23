@@ -268,8 +268,4 @@ git push -u origin week04-data-cleaning
 - [ ] All three members have contributed and reviewed the changes.
 - [ ] Team can reproduce the clean dataset from the raw CSV.
 
-## Five-minute end-of-week walkthrough
-
-As a group, demonstrate: (1) opening the original CSV, (2) selecting NBA seasons, (3) locating a traded-player duplicate, (4) explaining why the combined row is used, and (5) regenerating the processed CSV.
-
 **Week 5 preview:** Add `Advanced.csv` to obtain true shooting percentage, match consecutive seasons by player ID, and create `breakout_next_year` labels using the agreed breakout definition. Do not calculate these labels using future statistics as input features.
