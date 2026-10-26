@@ -432,10 +432,4 @@ For **Week 6 onward**, the model's `X` features must come only from the starting
 - [ ] Every member has contributed to and reviewed the Week 5 pull request.
 - [ ] Do not redistribute CSV files unless permitted by the dataset license.
 
-## Five-minute end-of-week walkthrough
-
-The group should demonstrate the actual output of the pipeline: **(1)** the Kaggle data source, **(2)** a successful advanced-stat merge, **(3)** a matched pair of consecutive seasons, **(4)** why a real row received label `1` or `0`, and **(5)** how the 2025–26 candidate file differs from labeled historical data.
-
-**Project Manager checkpoint:** Ensure the counts are credible and that **all three members** can explain the difference between an **input feature** and an **outcome label**. No model training until this is clear.
-
 **Week 6 preview:** Exploratory data analysis, plot historical scoring changes, inspect class imbalance, choose safe prediction features, and train our first Logistic Regression baseline.
