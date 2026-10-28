@@ -26,6 +26,19 @@ nba = df.loc[
 
 print(nba.groupby("season").size())
 
+expected_seasons = set(range(2021, 2027))
+found_seasons = set(nba["season"].dropna.().astype(int))
+missing_seasons = sorted(expected_seasons - found_seasons)
+print("Seasons found:", sorted(found_seasons))
+
+if missing_seasons:
+    print("Missing seasons:", missing_seasons)
+
+else:
+    print("All six expected seasons are present.")
+
+print(nba.groupby("season").size())
+
 important = ["age", "g", "mp_per_game", "pts_per_game"]
 
 print(nba[important].isna().sum())
