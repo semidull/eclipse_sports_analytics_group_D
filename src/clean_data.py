@@ -27,7 +27,7 @@ nba = df.loc[
 print(nba.groupby("season").size())
 
 expected_seasons = set(range(2021, 2027))
-found_seasons = set(nba["season"].dropna.().astype(int))
+found_seasons = set(nba["season"].dropna().astype(int))
 missing_seasons = sorted(expected_seasons - found_seasons)
 print("Seasons found:", sorted(found_seasons))
 
