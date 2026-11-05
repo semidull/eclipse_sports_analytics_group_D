@@ -70,6 +70,21 @@ print(nba[important].isna().sum())
 print(nba[important].dtypes)
 print(nba[important].describe())
 
+print("\n=== SURPRISING VALUE CHECKS ===")
+
+missing_rows = nba[nba[important].isna().any(axis=1)]
+print("Rows with a missing important value:", len(missing_rows))
+print(missing_rows[["player", "season", "tm"] + important].head(10))
+
+print("Age outside 15-50:", (~nba["age"].between(15, 50)).sum())
+print("Games outside 0-82:", (~nba["g"].between(0, 82)).sum())
+print("Minutes outside 0-48:", (~nba["mp_per_game"].between(0, 48)).sum())
+print("Negative points per game:", (nba["pts_per_game"] < 0).sum())
+
+print(nba.nlargest(5, "pts_per_game")[["player", "season", "g", "pts_per_game"]])
+
+print("Players with 5 or fewer games:", (nba["g"] <= 5).sum())
+
 print("Missing player IDs:", nba["player_id"].isna().sum())
 
 if nba["player_id"].isna().any():
