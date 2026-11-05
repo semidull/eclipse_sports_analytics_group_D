@@ -9,6 +9,31 @@ print(df.shape)
 print(df.columns.tolist())
 print(df.info())
 
+column_dictionary = {
+    "player_id": "Player identifier; preferable to joining by name.",
+    "player": "Player's name.",
+    "season": "Season-ending year (2021 = 2020-21).",
+    "lg": "League (NBA, ABA, etc.).",
+    "tm": "Team; traded players may have a combined 2TM or 3TM row.",
+    "age": "Player's age during the season.",
+    "g": "Games played.",
+    "mp_per_game": "Minutes per game.",
+    "pts_per_game": "Points per game.",
+    "fga_per_game": "Field-goal attempts per game.",
+    "fg_percent": "Field-goal percentage.",
+}
+
+print("\n=== COLUMN DICTIONARY ===")
+for col, meaning in column_dictionary.items():
+    if col in df.columns:
+        print(f"{col}: {meaning}")
+        print(f"  dtype: {df[col].dtype} | missing: {df[col].isna().sum()}")
+        print(f"  examples: {df[col].dropna().head(3).tolist()}")
+    else:
+        print(f"{col}: NOT FOUND in this download")
+
+print("\nSeasons in raw file:", sorted(df["season"].dropna().unique())[-10:])
+
 df.columns = df.columns.str.strip()
 required = [
     "player_id", "player", "season", "lg", "tm",
