@@ -218,3 +218,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Raw NBA source data (Kaggle — do not redistribute)
+data/raw/*.csv

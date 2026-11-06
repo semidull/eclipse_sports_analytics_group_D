@@ -1,95 +1,81 @@
 from pathlib import Path
 import pandas as pd
 
-RAW_PATH = Path("data/raw/Player Per Game.csv")
-df = pd.read_csv(RAW_PATH)
+PPG_PATH = Path("data/raw/Player Per Game.csv")
+ADV_PATH = Path("data/raw/Advanced.csv")
+OUT_PATH = Path("data/processed/player_seasons_2021_2026.csv")
 
-print(df.head())
-print(df.shape)
-print(df.columns.tolist())
-print(df.info())
+SEASONS = range(2021, 2027)
+MIN_GAMES = 40
 
-df.columns = df.columns.str.strip()
-required = [
-    "player_id", "player", "season", "lg", "tm",
-    "age", "g", "mp_per_game", "pts_per_game"
-]
-missing_columns = sorted(set(required) - set(df.columns))
-if missing_columns:
-    raise ValueError(f"Missing expected columns: {missing_columns}")
 
-df["season"] = pd.to_numeric(df["season"], errors="coerce")
+def nba_filter(df):
+    return df.loc[
+        df["lg"].eq("NBA") & df["season"].between(min(SEASONS), max(SEASONS))
+    ].copy()
 
-nba = df.loc[
-    df["lg"].eq("NBA") & df["season"].between(2021, 2026)
-].copy()
 
-print(nba.groupby("season").size())
+def is_combined(team_col):
+    return team_col.astype(str).str.fullmatch(r"\dTM").fillna(False)
 
-expected_seasons = set(range(2021, 2027))
-found_seasons = set(nba["season"].dropna().astype(int))
-missing_seasons = sorted(expected_seasons - found_seasons)
-print("Seasons found:", sorted(found_seasons))
 
-if missing_seasons:
-    print("Missing seasons:", missing_seasons)
+def dedup_keep_combined(df, keys):
+    df["_combined"] = is_combined(df["team"])
+    result = (
+        df.sort_values("_combined", ascending=False, kind="stable")
+          .drop_duplicates(subset=keys, keep="first")
+          .drop(columns="_combined")
+    )
+    return result
 
-else:
-    print("All six expected seasons are present.")
 
-print(nba.groupby("season").size())
+ppg = pd.read_csv(PPG_PATH)
+adv = pd.read_csv(ADV_PATH)
 
-important = ["age", "g", "mp_per_game", "pts_per_game"]
+for df in (ppg, adv):
+    df.columns = df.columns.str.strip()
 
-print(nba[important].isna().sum())
-print(nba[important].dtypes)
-print(nba[important].describe())
-
-print("Missing player IDs:", nba["player_id"].isna().sum())
-
-if nba["player_id"].isna().any():
-    raise ValueError("Player IDs are missing; resolve these rows before deduplication.")
+ppg = nba_filter(ppg)
+adv = nba_filter(adv)
 
 keys = ["player_id", "season"]
 
-duplicates = nba.loc[nba.duplicated(subset=keys, keep=False)]
-print(duplicates[["player", "player_id", "season", "tm", "g", "pts_per_game"]].head(25))
-
-nba["combined_team_row"] = (
-    nba["tm"].astype("string").str.fullmatch(r"\d+TM").fillna(False)
+# Flag traded players (more than one individual-team row in a season)
+traded_flags = (
+    ppg.loc[~is_combined(ppg["team"])]
+    .groupby(keys)["team"]
+    .count()
+    .gt(1)
+    .rename("traded")
+    .reset_index()
 )
 
-if not duplicates.empty:
-    counts = (
-        nba.loc[nba.duplicated(subset=keys, keep=False)]
-        .groupby(keys)["combined_team_row"]
-        .sum()
-    )
-    if not counts.eq(1).all():
-        raise ValueError(
-            "Some duplicate player-seasons have no unique combined row. "
-            "Investigate these groups before proceeding."
-        )
+ppg = dedup_keep_combined(ppg, keys)
+adv = dedup_keep_combined(adv, keys)
 
-nba = (
-    nba.sort_values("combined_team_row", ascending=False, kind="stable")
-       .drop_duplicates(subset=keys, keep="first")
-       .drop(columns="combined_team_row")
+assert not ppg.duplicated(subset=keys).any()
+assert not adv.duplicated(subset=keys).any()
+
+ppg = ppg.loc[ppg["g"] >= MIN_GAMES]
+
+adv_cols = keys + ["ts_percent", "per", "ws", "bpm", "vorp", "usg_percent"]
+merged = ppg.merge(adv[adv_cols], on=keys, how="left")
+
+merged = merged.merge(traded_flags, on=keys, how="left")
+merged["traded"] = merged["traded"].fillna(False)
+
+pts_2324 = (
+    merged.loc[merged["season"].eq(2024), keys + ["pts_per_game"]]
+    .rename(columns={"pts_per_game": "pts_2324"})
+    .drop(columns="season")
 )
+merged = merged.merge(pts_2324, on="player_id", how="left")
+merged["pts_change_from_2324"] = merged["pts_per_game"] - merged["pts_2324"]
+merged.loc[merged["season"].eq(2024), "pts_change_from_2324"] = pd.NA
 
-assert not nba.duplicated(subset=keys).any()
+OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+merged = merged.sort_values(["season", "player_id"]).reset_index(drop=True)
+merged.to_csv(OUT_PATH, index=False)
 
-output = Path("data/processed/player_seasons_2020_2026.csv")
-output.parent.mkdir(parents=True, exist_ok=True)
-
-nba = nba.sort_values(["season", "player_id"])
-nba.to_csv(output, index=False)
-
-check = pd.read_csv(output)
-print("Saved rows:", len(check))
-print("Season counts:")
-print(check.groupby("season").size())
-print("Duplicate player-seasons:", check.duplicated(keys).sum())
-
-
-
+print(f"Saved {len(merged)} rows to {OUT_PATH}")
+print(merged.groupby("season").size().to_string())
