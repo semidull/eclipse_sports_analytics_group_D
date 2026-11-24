@@ -1,0 +1,24 @@
+{
+  "model_description": "LR C=0.1",
+  "features": [
+    "age",
+    "g",
+    "mp_per_game",
+    "pts_per_game",
+    "ts_percent",
+    "per",
+    "bpm",
+    "usg_percent",
+    "vorp"
+  ],
+  "validation_ap": 0.10903,
+  "validation_p_at_10": 0.1,
+  "validation_p_at_20": 0.15,
+  "training_seasons": [
+    2021,
+    2022,
+    2023
+  ],
+  "validation_season": 2024,
+  "test_season_untouched": 2025
+}
