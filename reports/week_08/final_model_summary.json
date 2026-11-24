@@ -1,0 +1,43 @@
+{
+  "model": "LogisticRegression",
+  "C": 0.1,
+  "class_weight": "balanced",
+  "features": [
+    "age",
+    "g",
+    "mp_per_game",
+    "pts_per_game",
+    "ts_percent",
+    "per",
+    "bpm",
+    "usg_percent",
+    "vorp",
+    "ws",
+    "ft_percent"
+  ],
+  "selection_method": "temporal_expanding_cv (folds: val 2022, 2023, 2024)",
+  "cv_mean_ap": 0.1443,
+  "ap_per_fold": {
+    "2022": 0.181,
+    "2023": 0.139,
+    "2024": 0.1128
+  },
+  "final_test_metrics": {
+    "model": "LR plus_ws_ft C=0.1",
+    "selection_method": "temporal_cv_mean_ap",
+    "cv_mean_ap": 0.1443,
+    "n_test": 260,
+    "actual_breakouts": 23,
+    "precision": 0.1609,
+    "recall": 0.6087,
+    "f1": 0.2545,
+    "average_precision": 0.1778
+  },
+  "final_model_trained_on_seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ]
+}

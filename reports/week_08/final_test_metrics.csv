@@ -1,0 +1,2 @@
+model,selection_method,cv_mean_ap,n_test,actual_breakouts,precision,recall,f1,average_precision
+LR plus_ws_ft C=0.1,temporal_cv_mean_ap,0.1443,260,23,0.1609,0.6087,0.2545,0.1778

@@ -1,0 +1,18 @@
+{
+  "selected_model": "Logistic Regression",
+  "selection_metric": "validation average_precision",
+  "features": [
+    "age",
+    "g",
+    "mp_per_game",
+    "pts_per_game",
+    "ts_percent"
+  ],
+  "training_input_seasons": [
+    2021,
+    2022,
+    2023
+  ],
+  "validation_input_season": 2024,
+  "test_input_season_untouched": 2025
+}
